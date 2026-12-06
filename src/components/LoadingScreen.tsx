@@ -17,10 +17,10 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ ready }) => {
         <span className="font-mono-tech text-sm font-bold text-cyan-300 tracking-widest">MVK</span>
       </div>
       <div className="mt-5 font-display text-lg font-semibold text-white tracking-tight">
-        Initializing 3D Neural Research Lab
+        Initializing 3D Portfolio
       </div>
       <div className="mt-1 font-mono-tech text-xs text-slate-400">
-        Loading PBR Materials · Studio Reflections · Interactive Stations
+        Loading 3D Scene · PBR Materials · Interactive Stations
       </div>
     </div>
   );

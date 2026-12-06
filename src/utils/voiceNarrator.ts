@@ -23,10 +23,12 @@ function scoreVoice(v: SpeechSynthesisVoice): number {
   const l = v.lang.toLowerCase();
   if (!l.startsWith('en')) return -1000;
 
+  // Always prefer Google UK English Male as the primary default voice
+  if (n.includes('google uk english male')) return 1000;
+
   let score = 0;
   if (n.includes('natural') || n.includes('online') || n.includes('neural')) score += 220;
   if (n.includes('google')) score += 150;
-  if (n.includes('google uk english male')) score += 30;
   if (n.includes('google us english')) score += 20;
 
   const pleasantNames = [
@@ -64,6 +66,7 @@ class VoiceNarrator {
   private listeners = new Set<() => void>();
   private currentCaption = '';
   private preferredVoiceURI: string | null = null;
+  private userPickedVoice = false;
   private availableEnglishVoices: SpeechSynthesisVoice[] = [];
 
   constructor() {
@@ -81,7 +84,7 @@ class VoiceNarrator {
     const en = all.filter((v) => v.lang.toLowerCase().startsWith('en'));
     en.sort((a, b) => scoreVoice(b) - scoreVoice(a));
     this.availableEnglishVoices = en;
-    if (!this.preferredVoiceURI && en.length > 0) {
+    if (!this.userPickedVoice && en.length > 0) {
       this.preferredVoiceURI = en[0].voiceURI;
     }
     this.notify();
@@ -97,6 +100,7 @@ class VoiceNarrator {
   }
 
   public setSelectedVoiceURI(uri: string) {
+    this.userPickedVoice = true;
     this.preferredVoiceURI = uri;
     this.notify();
   }
@@ -148,11 +152,17 @@ class VoiceNarrator {
 
   public stop() {
     if (!this.supported) return;
+    if (this.pendingTimer) {
+      clearTimeout(this.pendingTimer);
+      this.pendingTimer = null;
+    }
     window.speechSynthesis.cancel();
     this.speaking = false;
     this.currentCaption = '';
     this.notify();
   }
+
+  private pendingTimer: ReturnType<typeof setTimeout> | null = null;
 
   public speakStation(station: StationId, force = false) {
     if (!this.supported) return;
@@ -162,6 +172,39 @@ class VoiceNarrator {
     const text = VOICE_SCRIPTS[station];
     if (!text) return;
 
+    if (this.pendingTimer) {
+      clearTimeout(this.pendingTimer);
+      this.pendingTimer = null;
+    }
+
+    // If Chrome hasn't populated Google voices yet, wait briefly for voiceschanged so Google UK English Male is ready
+    const voices = this.getAvailableVoices();
+    const hasGoogleUK = voices.some((v) => v.name.toLowerCase().includes('google uk english male'));
+    if (voices.length === 0 || (!hasGoogleUK && !this.userPickedVoice)) {
+      let fired = false;
+      const runOnce = () => {
+        if (fired) return;
+        fired = true;
+        window.speechSynthesis.removeEventListener?.('voiceschanged', onVoices);
+        if (this.pendingTimer) {
+          clearTimeout(this.pendingTimer);
+          this.pendingTimer = null;
+        }
+        this.executeSpeech(station, text);
+      };
+      const onVoices = () => {
+        this.refreshVoices();
+        if (this.getAvailableVoices().length > 0) runOnce();
+      };
+      window.speechSynthesis.addEventListener?.('voiceschanged', onVoices);
+      this.pendingTimer = setTimeout(runOnce, 350);
+      return;
+    }
+
+    this.executeSpeech(station, text);
+  }
+
+  private executeSpeech(station: StationId, text: string) {
     try {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);

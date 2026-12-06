@@ -824,9 +824,9 @@ export interface StationConfig {
 export const STATIONS: StationConfig[] = [
   {
     id: 'overview',
-    label: 'Lab Overview',
+    label: 'Portfolio Overview',
     shortLabel: 'Overview',
-    subtitle: 'Full 3D Engineering Studio',
+    subtitle: 'Interactive 3D Portfolio',
     cameraPos: [7.0, 4.35, 9.6],
     targetPos: [-0.95, 1.28, 0.15],
   },

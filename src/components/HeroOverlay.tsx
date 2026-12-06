@@ -47,7 +47,7 @@ export const HeroOverlay: React.FC<HeroOverlayProps> = ({
         <div className="flex items-center justify-between gap-2 mb-2.5">
           <div className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-400/30 px-2.5 py-0.5 text-[10px] font-mono-tech text-cyan-300 uppercase tracking-widest">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-            Interactive 3D Research Lab
+            Interactive 3D Portfolio
           </div>
           <button
             onClick={() => setCollapsed(true)}
