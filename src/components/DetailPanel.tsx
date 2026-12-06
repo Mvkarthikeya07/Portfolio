@@ -50,6 +50,7 @@ export const DetailPanel: React.FC<DetailPanelProps> = ({
   const [expandedPatent, setExpandedPatent] = useState<string>(PATENTS[0].id);
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [expTab, setExpTab] = useState<'internships' | 'hackathons' | 'certs'>('internships');
+  const [sportsTab, setSportsTab] = useState<'overview' | 'state' | 'cbse_sgfi'>('overview');
 
   if (station === 'overview') return null;
 
@@ -594,57 +595,183 @@ export const DetailPanel: React.FC<DetailPanelProps> = ({
 
         {station === 'athletics' && (
           <div className="space-y-3">
-            <div className="rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-500/10 border border-amber-400/35 p-4 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-mono-tech text-amber-300 uppercase tracking-wider">
-                <Trophy className="w-4 h-4" />
-                National & International Table Tennis
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Elite competitive athletics since 2016 — cultivating split-second decision making,
-                resilience, and high-pressure consistency.
-              </p>
-              <ul className="space-y-1.5 pt-1">
-                {ATHLETICS_AND_SERVICE.tableTennis.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-xs text-slate-200">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            {/* Sports Sub-Tabs */}
+            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800">
+              <button
+                onClick={() => setSportsTab('overview')}
+                className={`py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  sportsTab === 'overview'
+                    ? 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                Overview
+              </button>
+              <button
+                onClick={() => setSportsTab('state')}
+                className={`py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  sportsTab === 'state'
+                    ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                State (10)
+              </button>
+              <button
+                onClick={() => setSportsTab('cbse_sgfi')}
+                className={`py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  sportsTab === 'cbse_sgfi'
+                    ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                CBSE & SGFI
+              </button>
             </div>
 
-            <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-mono-tech text-cyan-300 uppercase tracking-wider">
-                <Award className="w-4 h-4" />
-                Scholarships Awarded
-              </div>
-              {ATHLETICS_AND_SERVICE.scholarships.map((sch) => (
-                <div key={sch.title} className="border-l-2 border-amber-400/60 pl-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-white">{sch.title}</span>
-                    <span className="font-mono-tech text-[10px] text-slate-400">{sch.date}</span>
+            {sportsTab === 'overview' && (
+              <>
+                <div className="rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-500/10 border border-amber-400/35 p-4 space-y-2.5">
+                  <div className="flex items-center gap-2 text-xs font-mono-tech text-amber-300 uppercase tracking-wider">
+                    <Trophy className="w-4 h-4" />
+                    Table Tennis Athlete · 8+ Years
                   </div>
-                  <div className="text-[11px] text-cyan-300">{sch.org}</div>
-                  <p className="text-[11px] text-slate-300 mt-0.5">{sch.detail}</p>
-                </div>
-              ))}
-            </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">{ATHLETICS_AND_SERVICE.bio}</p>
 
-            <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-1.5">
-              <div className="flex items-center gap-2 text-xs font-mono-tech text-emerald-300 uppercase tracking-wider">
-                <HeartHandshake className="w-4 h-4" />
-                Community & NGO Volunteering
+                  <div className="grid grid-cols-4 gap-1.5 pt-1">
+                    {ATHLETICS_AND_SERVICE.careerHighlights.map((h) => (
+                      <div
+                        key={h.label}
+                        className="rounded-xl bg-slate-950/70 border border-amber-400/20 px-2 py-1.5 text-center"
+                      >
+                        <div className="font-display text-sm font-bold text-amber-300">{h.value}</div>
+                        <div className="text-[9px] text-slate-400">{h.label}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <ul className="space-y-1.5 pt-1">
+                    {ATHLETICS_AND_SERVICE.tableTennis.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-xs text-slate-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2">
+                  <div className="text-xs font-mono-tech text-cyan-300 uppercase tracking-wider">
+                    Competitive Athletic Skills
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {ATHLETICS_AND_SERVICE.athleticSkills.map((sk) => (
+                      <span
+                        key={sk}
+                        className="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/25 text-[11px] text-amber-100"
+                      >
+                        {sk}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2.5">
+                  <div className="flex items-center gap-2 text-xs font-mono-tech text-cyan-300 uppercase tracking-wider">
+                    <Award className="w-4 h-4" />
+                    Sports Quota & Scholarships
+                  </div>
+                  {ATHLETICS_AND_SERVICE.scholarships.map((sch) => (
+                    <div key={sch.title} className="border-l-2 border-amber-400/60 pl-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-white">{sch.title}</span>
+                        <span className="font-mono-tech text-[10px] text-slate-400 shrink-0">{sch.date}</span>
+                      </div>
+                      <div className="text-[11px] text-cyan-300">{sch.org}</div>
+                      <p className="text-[11px] text-slate-300 mt-0.5">{sch.detail}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-mono-tech text-emerald-300 uppercase tracking-wider">
+                    <HeartHandshake className="w-4 h-4" />
+                    Community & NGO Volunteering
+                  </div>
+                  <div className="text-xs font-semibold text-white">
+                    {ATHLETICS_AND_SERVICE.volunteering.org} ·{' '}
+                    <span className="text-slate-400 font-normal">
+                      {ATHLETICS_AND_SERVICE.volunteering.period}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    {ATHLETICS_AND_SERVICE.volunteering.detail}
+                  </p>
+                </div>
+              </>
+            )}
+
+            {sportsTab === 'state' && (
+              <div className="space-y-2">
+                <div className="rounded-xl bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-2 text-xs text-cyan-200">
+                  Consistent podium performer across Cadet, Sub-Junior, Junior, Youth & Men&rsquo;s (Senior) categories (2016–2023).
+                </div>
+                {ATHLETICS_AND_SERVICE.stateAndNationals.map((rec) => (
+                  <div
+                    key={rec.category + rec.year}
+                    className="rounded-xl bg-slate-900/75 border border-slate-800 px-3.5 py-2.5 flex items-start justify-between gap-2"
+                  >
+                    <div>
+                      <div className="text-xs font-semibold text-white">
+                        {rec.category} <span className="text-amber-300">· {rec.result}</span>
+                      </div>
+                      {rec.note && <div className="text-[11px] text-slate-400 mt-0.5">{rec.note}</div>}
+                    </div>
+                    <span className="font-mono-tech text-[11px] text-cyan-300 shrink-0">{rec.year}</span>
+                  </div>
+                ))}
               </div>
-              <div className="text-xs font-semibold text-white">
-                {ATHLETICS_AND_SERVICE.volunteering.org} ·{' '}
-                <span className="text-slate-400 font-normal">
-                  {ATHLETICS_AND_SERVICE.volunteering.period}
-                </span>
+            )}
+
+            {sportsTab === 'cbse_sgfi' && (
+              <div className="space-y-3">
+                <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2">
+                  <div className="text-xs font-mono-tech text-amber-300 uppercase tracking-wider">
+                    CBSE Cluster Championships (5× 1st Place)
+                  </div>
+                  {ATHLETICS_AND_SERVICE.cbseClusters.map((c) => (
+                    <div
+                      key={c.year}
+                      className="flex items-center justify-between gap-2 border-b border-slate-800/70 pb-1.5 last:border-0 last:pb-0"
+                    >
+                      <div>
+                        <span className="text-xs font-semibold text-white">{c.result}</span>
+                        <span className="text-[11px] text-slate-400 ml-2">{c.note}</span>
+                      </div>
+                      <span className="font-mono-tech text-[11px] text-amber-300 shrink-0">{c.year}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2">
+                  <div className="text-xs font-mono-tech text-emerald-300 uppercase tracking-wider">
+                    SGFI (School Games Federation of India)
+                  </div>
+                  {ATHLETICS_AND_SERVICE.sgfi.map((s) => (
+                    <div
+                      key={s.year}
+                      className="flex items-center justify-between gap-2 border-b border-slate-800/70 pb-1.5 last:border-0 last:pb-0"
+                    >
+                      <div>
+                        <span className="text-xs font-semibold text-white">{s.result}</span>
+                        <span className="text-[11px] text-slate-400 ml-2">{s.note}</span>
+                      </div>
+                      <span className="font-mono-tech text-[11px] text-emerald-300 shrink-0">{s.year}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {ATHLETICS_AND_SERVICE.volunteering.detail}
-              </p>
-            </div>
+            )}
           </div>
         )}
 

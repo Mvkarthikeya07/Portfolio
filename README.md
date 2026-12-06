@@ -18,7 +18,7 @@ An interactive, physically based 3D engineering studio built with **Three.js**, 
   - **Research Library**: Archival display of **5 Peer-Reviewed Journal Publications** (*IJERT 93/100*, *INDJCST*, *IJRAR*, *IJIRT*, *IJIREEICE*) with direct paper links.
   - **Edge Vision & Systems Rig**: Jetson carrier PCB, dual optical stereo cameras with volumetric FOV frustums, and animated YOLOv8 bounding-box tracking across flagship GitHub repos (*MHPF*, *NEXUS-DMS*, *CityVerse*, *FINSAGE AI*, *J.A.R.V.I.S*, *SmartAttend*).
   - **Career & Credentials Wall**: **5 Internships**, **6 National/International Hackathons**, and **21 Verified Certifications**.
-  - **Athletics & Honors Corner**: National-level Table Tennis (**India Rank #5**, **SGFI Champion**, **SRM Full Sports Scholarship**).
+  - **Athletics & Honors Corner**: 8+ years competitive Table Tennis (**18+ National Championships**, **5–6 Zonal levels**, **Multiple-time State Champion**, **5× CBSE Cluster 1st Place**, **India Rank #5**, **SGFI Champion**, **SRM Sports Quota / Full Sports Scholarship**).
 - **Voice-Over Guided Tour & Searchable Dossier**
   - Automated station voice narration with natural voice ranking, fixed-layout HUD shell, lighting mood switcher (*Obsidian / Studio / Neural*), and `Ctrl+K` searchable dossier.
 

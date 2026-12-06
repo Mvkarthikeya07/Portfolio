@@ -13,7 +13,7 @@ export const VOICE_SCRIPTS: Record<StationId, string> = {
   experience:
     'Here is my Career and Credentials Wall — covering five internships, six national and international hackathons including Tata InnoVent-27, and twenty-one verified certifications including NPTEL Java Elite at 98 percent.',
   athletics:
-    'This is the Athletics and Honors corner. Alongside engineering, I am a national and international table tennis athlete — ranked India number 5 at CBSE Nationals, SGFI Champion, and a Full Sports Scholarship recipient at SRM IST.',
+    'This is the Athletics and Honors corner. With over eight years of competitive Table Tennis across eighteen plus National Championships and five to six Zonal tournaments, I am a multiple-time State Champion, five-time consecutive CBSE Cluster champion, India rank 5, SGFI Champion, and a Sports Quota scholar at SRM IST.',
   contact:
     'Thank you for exploring my portfolio. You can reach me at km4805@srmist.edu.in, connect via GitHub and LinkedIn, or open the Complete Dossier.',
 };

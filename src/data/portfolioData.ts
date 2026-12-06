@@ -733,24 +733,72 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
 ];
 
+export interface SportsRecordItem {
+  category: string;
+  year: string;
+  result: string;
+  note?: string;
+}
+
 export const ATHLETICS_AND_SERVICE = {
+  bio: 'Dedicated and disciplined Table Tennis athlete with 8+ years of competitive experience across Cadet, Sub-Junior, Junior, Youth, SGFI, CBSE, and Senior (Men’s) categories. Represented Andhra Pradesh across 18+ National Championships and 5–6 Zonal tournaments, plus international representation in Japan.',
+  careerHighlights: [
+    { label: 'Experience', value: '8+ Yrs' },
+    { label: 'Nationals', value: '18+' },
+    { label: 'Zonals', value: '5–6' },
+    { label: 'India Rank', value: '#5 CBSE' },
+  ],
   tableTennis: [
     'India Rank #5 at CBSE National Championship (Youth Boys, 2022)',
     'Represented India at an international tournament in Japan',
-    'Represented Andhra Pradesh across 15+ National Championships',
-    'SGFI National Champion: 1st Place (2018, 2020) · 3rd Place (2019, 2021)',
-    '6 Sub-Junior State Titles (2020) & multiple State Championship honors',
+    '18+ National Championship appearances (State, CBSE, SGFI & Senior) and 5–6 Zonal levels',
+    'Multiple-time State Champion (2017 Cadet · 2020 Sub-Junior 6 Titles)',
+    '5× Consecutive CBSE Cluster 1st Place Champion (2018–2022)',
+    'SGFI Champion: 1st Place (2018 — Top 18 Nationals, 2020) · 3rd Place (2019, 2021)',
+  ],
+  stateAndNationals: [
+    { category: 'Men’s (Senior)', year: '2023', result: '4th Place, State Championship', note: 'Senior Nationals participation' },
+    { category: 'Youth Boys', year: '2023', result: '3rd Place, State Championship', note: 'Nationals participation' },
+    { category: 'Youth Boys', year: '2022', result: '4th Place, State Championship', note: 'Nationals · India Rank #5 (CBSE Nationals)' },
+    { category: 'Junior Boys', year: '2021', result: '4th Place, State Championship', note: 'Nationals participation' },
+    { category: 'Sub-Junior', year: '2020', result: '1st Place, State Champion (6 Titles)', note: 'Nationals participation' },
+    { category: 'Junior Boys', year: '2019', result: '4th Place, State Championship', note: 'Nationals participation' },
+    { category: 'Sub-Junior', year: '2019', result: '3rd Place, State Championship', note: 'Nationals participation' },
+    { category: 'Sub-Junior', year: '2018', result: '2nd Place, State Championship', note: 'Nationals participation' },
+    { category: 'Cadet', year: '2017', result: '1st Place, State Champion', note: 'Nationals participation' },
+    { category: 'Cadet', year: '2016', result: '3rd Place, State Championship', note: 'Nationals participation' },
+  ] as SportsRecordItem[],
+  cbseClusters: [
+    { category: 'CBSE Cluster', year: '2022', result: '1st Place', note: 'Achieved India Rank #5 at Nationals' },
+    { category: 'CBSE Cluster', year: '2021', result: '1st Place', note: 'Nationals participation' },
+    { category: 'CBSE Cluster', year: '2020', result: '1st Place', note: 'Nationals participation' },
+    { category: 'CBSE Cluster', year: '2019', result: '1st Place', note: 'Nationals participation' },
+    { category: 'CBSE Cluster', year: '2018', result: '1st Place', note: 'Nationals participation' },
+  ] as SportsRecordItem[],
+  sgfi: [
+    { category: 'SGFI Nationals', year: '2021', result: '3rd Place', note: 'Nationals participation' },
+    { category: 'SGFI Nationals', year: '2020', result: '1st Place', note: 'Nationals participation' },
+    { category: 'SGFI Nationals', year: '2019', result: '3rd Place', note: 'Nationals participation' },
+    { category: 'SGFI Nationals', year: '2018', result: '1st Place', note: 'Top 18 in Nationals' },
+  ] as SportsRecordItem[],
+  athleticSkills: [
+    'Advanced forehand & backhand topspin techniques',
+    'Strong match temperament & pressure handling',
+    'Reflex-based fast attack & rally endurance',
+    'Strategic gameplay with spin & placement focus',
+    'Team leadership & mentoring',
+    'High stamina, fitness & discipline',
   ],
   scholarships: [
     {
-      title: 'Full Sports Scholarship (B.Tech Program)',
+      title: 'Full Sports Scholarship / Sports Quota (B.Tech CSE – AIML)',
       org: 'SRM Institute of Science and Technology, Chennai',
-      date: 'Aug 2023',
-      detail: 'Awarded a full tuition sports scholarship in recognition of national-level table tennis excellence.',
+      date: 'Aug 2023 – Present',
+      detail: 'Awarded a full tuition sports scholarship under Sports Quota in recognition of national-level table tennis excellence.',
     },
     {
       title: 'Merit-Based Sports Scholarship (Grades 9–12)',
-      org: 'Happy Valley School',
+      org: 'Happy Valley International School (2021–2023 Higher Secondary)',
       date: 'Jun 2018',
       detail: 'Long-term secondary & higher secondary sports scholarship for sustained state & national achievements.',
     },
@@ -831,7 +879,7 @@ export const STATIONS: StationConfig[] = [
     id: 'athletics',
     label: 'Athlete & Honors',
     shortLabel: 'Athletics',
-    subtitle: 'India Rank #5 Table Tennis · Full Scholarship',
+    subtitle: '18+ Nationals · India Rank #5 · Sports Quota',
     cameraPos: [2.85, 1.95, 3.9],
     targetPos: [1.8, 1.18, 1.3],
     pinPos: [1.85, 1.52, 1.45],

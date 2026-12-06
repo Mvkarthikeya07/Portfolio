@@ -265,17 +265,21 @@ export const DossierModal: React.FC<DossierModalProps> = ({ open, onClose }) => 
               </div>
             </div>
 
-            <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-4 space-y-1.5">
-              <h3 className="font-mono-tech text-xs uppercase tracking-widest text-orange-300 mb-2">
-                Table Tennis & Scholarships
+            <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-4 space-y-2">
+              <h3 className="font-mono-tech text-xs uppercase tracking-widest text-orange-300 mb-1">
+                Table Tennis Career (8+ Years · 18+ Nationals · 5–6 Zonals)
               </h3>
               {ATHLETICS_AND_SERVICE.tableTennis.map((t) => (
                 <div key={t} className="text-xs text-slate-300">
                   • {t}
                 </div>
               ))}
+              <div className="text-[11px] text-slate-400 pt-1">
+                <strong className="text-slate-200">Athletic Skills:</strong>{' '}
+                {ATHLETICS_AND_SERVICE.athleticSkills.join(' · ')}
+              </div>
               <div className="text-xs text-amber-300 pt-1">
-                Full Sports Scholarship (B.Tech, SRM IST) & Grades 9–12 Sports Scholarship
+                Sports Quota / Full Sports Scholarship (B.Tech CSE – AIML, SRM IST Chennai) &amp; Happy Valley International School (2021–2023)
               </div>
               <div className="pt-3 flex flex-wrap gap-4">
                 <a
