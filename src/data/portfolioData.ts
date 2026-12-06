@@ -757,7 +757,7 @@ export interface DonatedProjectItem {
 export const VOLUNTEERING = {
   org: 'Sri Aravinda Educational Society',
   role: 'NGO Volunteer · Community Development & Education Support',
-  period: 'May 2025 – Jul 2025 (6-Month Engagement)',
+  period: '2025 · 6-Month Engagement',
   summary:
     'Completed a six-month NGO service engagement supporting academic coordination and school operations, contributing to community development initiatives and student support activities. Engineered, donated, and deployed two full-stack web systems to modernize school administration and NGO welfare operations.',
   donatedProjects: [
