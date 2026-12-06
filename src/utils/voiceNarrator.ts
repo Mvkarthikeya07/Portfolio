@@ -157,12 +157,7 @@ class VoiceNarrator {
   public speakStation(station: StationId, force = false) {
     if (!this.supported) return;
     if (!this.enabled && !force) return;
-
-    // Only play the welcome greeting once per visit unless explicitly replayed
-    if (station === 'overview' && this.hasPlayedWelcome && !force) {
-      this.stop();
-      return;
-    }
+    if (station === 'overview' && this.hasPlayedWelcome && !force) return;
 
     const text = VOICE_SCRIPTS[station];
     if (!text) return;

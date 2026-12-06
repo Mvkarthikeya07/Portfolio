@@ -34,7 +34,11 @@ export function App() {
     activeStationRef.current = id;
     setActiveStation(id);
     sceneRef.current?.flyToStation(id);
-    voiceNarrator.speakStation(id);
+    if (id === 'overview') {
+      voiceNarrator.stop();
+    } else {
+      voiceNarrator.speakStation(id);
+    }
   }, []);
 
   const handleMoodChange = useCallback((nextMood: LightingMood) => {
@@ -57,7 +61,11 @@ export function App() {
         activeStationRef.current = id;
         setActiveStation(id);
         engine.flyToStation(id);
-        voiceNarrator.speakStation(id);
+        if (id === 'overview') {
+          voiceNarrator.stop();
+        } else {
+          voiceNarrator.speakStation(id);
+        }
       },
       onHoverStation: (id) => {
         setHoveredStation(id);
