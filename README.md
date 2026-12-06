@@ -1,4 +1,4 @@
-# Mannava Venkata Karthikeya — Interactive 3D AI Research Lab
+# Mannava Venkata Karthikeya — Interactive 3D Portfolio
 
 > **Photorealistic WebGL 3D Portfolio** · **4 Published Indian Patents** · **5 Peer-Reviewed Journal Papers** · **40 End-to-End AI/ML Systems**
 
@@ -43,4 +43,4 @@ npm run build
 
 - **GitHub**: [github.com/Mvkarthikeya07](https://github.com/Mvkarthikeya07)
 - **LinkedIn**: [linkedin.com/in/m-v-karthikeya-b26a2131b](https://www.linkedin.com/in/m-v-karthikeya-b26a2131b/)
-- **Email**: `km4805@srmist.edu.in`
+- **Email**: `mvkarthikeya2005@gmail.com`
