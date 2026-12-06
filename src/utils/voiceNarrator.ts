@@ -200,7 +200,7 @@ class VoiceNarrator {
         if (this.getAvailableVoices().length > 0) runOnce();
       };
       window.speechSynthesis.addEventListener?.('voiceschanged', onVoices);
-      this.pendingTimer = setTimeout(runOnce, 250);
+      this.pendingTimer = setTimeout(runOnce, 100);
       return;
     }
 
@@ -210,6 +210,9 @@ class VoiceNarrator {
   private executeSpeech(station: StationId, text: string) {
     try {
       const startSpeak = () => {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
         const utterance = new SpeechSynthesisUtterance(text);
         const voice = this.pickVoice();
         if (voice) utterance.voice = voice;
@@ -237,6 +240,14 @@ class VoiceNarrator {
         };
 
         window.speechSynthesis.speak(utterance);
+        if (station === 'overview') {
+          setTimeout(() => {
+            if (window.speechSynthesis.speaking) {
+              this.hasPlayedWelcome = true;
+              this.notify();
+            }
+          }, 120);
+        }
       };
 
       // Only cancel when actually speaking/pending; calling cancel() unnecessarily drops speak() in Chrome

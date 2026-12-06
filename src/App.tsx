@@ -51,58 +51,63 @@ export function App() {
     sceneRef.current?.setSimMode(nextSim);
   }, []);
 
-  // Initialize Three.js realistic 3D scene
+  // Initialize Three.js realistic 3D scene after letting initial paint & welcome speech start cleanly
   useEffect(() => {
     const host = canvasHostRef.current;
     if (!host) return;
 
-    const engine = new PortfolioScene(host, {
-      onSelectStation: (id) => {
-        activeStationRef.current = id;
-        setActiveStation(id);
-        engine.flyToStation(id);
-        if (id === 'overview') {
-          voiceNarrator.stop();
-        } else {
-          voiceNarrator.speakStation(id);
-        }
-      },
-      onHoverStation: (id) => {
-        setHoveredStation(id);
-      },
-      onPinsUpdate: (pins: ProjectedPin[]) => {
-        const vw = window.innerWidth;
-        const vh = window.innerHeight;
-        const st = activeStationRef.current;
-        for (const p of pins) {
-          const el = pinElsRef.current.get(p.id);
-          if (!el) continue;
-          const blockedByLeftCard = st === 'overview' && vw >= 640 && p.x < 410 && p.y < vh - 90;
-          const blockedByRightPanel = st !== 'overview' && vw >= 640 && p.x > vw - 495;
-          const insideSafeBand =
-            p.visible &&
-            p.y > 108 &&
-            p.y < vh - 84 &&
-            p.x > 40 &&
-            p.x < vw - 40 &&
-            !blockedByLeftCard &&
-            !blockedByRightPanel;
-          if (!insideSafeBand) {
-            el.style.opacity = '0';
-            el.style.pointerEvents = 'none';
+    let engine: PortfolioScene | null = null;
+    const initTimer = setTimeout(() => {
+      engine = new PortfolioScene(host, {
+        onSelectStation: (id) => {
+          activeStationRef.current = id;
+          setActiveStation(id);
+          engine?.flyToStation(id);
+          if (id === 'overview') {
+            voiceNarrator.stop();
           } else {
-            el.style.opacity = '1';
-            el.style.pointerEvents = 'auto';
-            el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
+            voiceNarrator.speakStation(id, false, true);
           }
-        }
-      },
-      onReady: () => setReady(true),
-    });
+        },
+        onHoverStation: (id) => {
+          setHoveredStation(id);
+        },
+        onPinsUpdate: (pins: ProjectedPin[]) => {
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const st = activeStationRef.current;
+          for (const p of pins) {
+            const el = pinElsRef.current.get(p.id);
+            if (!el) continue;
+            const blockedByLeftCard = st === 'overview' && vw >= 640 && p.x < 410 && p.y < vh - 90;
+            const blockedByRightPanel = st !== 'overview' && vw >= 640 && p.x > vw - 495;
+            const insideSafeBand =
+              p.visible &&
+              p.y > 108 &&
+              p.y < vh - 84 &&
+              p.x > 40 &&
+              p.x < vw - 40 &&
+              !blockedByLeftCard &&
+              !blockedByRightPanel;
+            if (!insideSafeBand) {
+              el.style.opacity = '0';
+              el.style.pointerEvents = 'none';
+            } else {
+              el.style.opacity = '1';
+              el.style.pointerEvents = 'auto';
+              el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
+            }
+          }
+        },
+        onReady: () => setReady(true),
+      });
 
-    sceneRef.current = engine;
+      sceneRef.current = engine;
+    }, 60);
+
     return () => {
-      engine.dispose();
+      clearTimeout(initTimer);
+      engine?.dispose();
       sceneRef.current = null;
       voiceNarrator.stop();
     };
@@ -119,20 +124,9 @@ export function App() {
     return unsub;
   }, []);
 
-  // Auto-play welcome greeting ~2.2s after portfolio is ready (with synchronous gesture fallback if browser blocks autoplay)
+  // Auto-play welcome greeting immediately on page entry (with synchronous gesture fallback if browser blocks autoplay)
   useEffect(() => {
-    if (!ready) return;
-
-    const welcomeTimer = setTimeout(() => {
-      if (
-        voiceNarrator.isEnabled() &&
-        !voiceNarrator.getHasPlayedWelcome() &&
-        !voiceNarrator.isSpeaking() &&
-        activeStationRef.current === 'overview'
-      ) {
-        voiceNarrator.speakStation('overview', false, true);
-      }
-    }, 2000);
+    voiceNarrator.speakStation('overview');
 
     const handleFirstGesture = () => {
       if (voiceNarrator.getHasPlayedWelcome()) {
@@ -152,12 +146,14 @@ export function App() {
       window.removeEventListener('click', handleFirstGesture);
       window.removeEventListener('pointerup', handleFirstGesture);
       window.removeEventListener('touchend', handleFirstGesture);
+      window.removeEventListener('wheel', handleFirstGesture);
       window.removeEventListener('keydown', handleFirstGesture);
     };
 
     window.addEventListener('click', handleFirstGesture);
     window.addEventListener('pointerup', handleFirstGesture);
     window.addEventListener('touchend', handleFirstGesture);
+    window.addEventListener('wheel', handleFirstGesture, { passive: true });
     window.addEventListener('keydown', handleFirstGesture);
 
     const unsub = voiceNarrator.subscribe(() => {
@@ -165,10 +161,15 @@ export function App() {
     });
 
     return () => {
-      clearTimeout(welcomeTimer);
       cleanup();
       unsub();
     };
+  }, []);
+
+  useEffect(() => {
+    if (ready && voiceNarrator.isEnabled() && !voiceNarrator.getHasPlayedWelcome() && !voiceNarrator.isSpeaking()) {
+      voiceNarrator.speakStation('overview');
+    }
   }, [ready]);
 
   // Keyboard shortcuts (Esc to return to overview / close dossier, 1-8 for stations)
