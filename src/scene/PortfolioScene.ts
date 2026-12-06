@@ -192,7 +192,7 @@ export class PortfolioScene {
     this.keyLight = new THREE.SpotLight('#fff5e6', 46, 26, Math.PI * 0.32, 0.65, 1.4);
     this.keyLight.position.set(3.2, 7.6, 5.4);
     this.keyLight.castShadow = true;
-    this.keyLight.shadow.mapSize.set(2048, 2048);
+    this.keyLight.shadow.mapSize.set(1024, 1024);
     this.keyLight.shadow.bias = -0.0004;
     this.scene.add(this.keyLight);
 

@@ -237,14 +237,6 @@ class VoiceNarrator {
         };
 
         window.speechSynthesis.speak(utterance);
-        if (station === 'overview') {
-          setTimeout(() => {
-            if (window.speechSynthesis.speaking) {
-              this.hasPlayedWelcome = true;
-              this.notify();
-            }
-          }, 120);
-        }
       };
 
       // Only cancel when actually speaking/pending; calling cancel() unnecessarily drops speak() in Chrome

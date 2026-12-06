@@ -119,9 +119,20 @@ export function App() {
     return unsub;
   }, []);
 
-  // Auto-play welcome greeting immediately on page entry (with synchronous gesture fallback if browser blocks autoplay)
+  // Auto-play welcome greeting ~2.2s after portfolio is ready (with synchronous gesture fallback if browser blocks autoplay)
   useEffect(() => {
-    voiceNarrator.speakStation('overview');
+    if (!ready) return;
+
+    const welcomeTimer = setTimeout(() => {
+      if (
+        voiceNarrator.isEnabled() &&
+        !voiceNarrator.getHasPlayedWelcome() &&
+        !voiceNarrator.isSpeaking() &&
+        activeStationRef.current === 'overview'
+      ) {
+        voiceNarrator.speakStation('overview', false, true);
+      }
+    }, 2000);
 
     const handleFirstGesture = () => {
       if (voiceNarrator.getHasPlayedWelcome()) {
@@ -154,15 +165,10 @@ export function App() {
     });
 
     return () => {
+      clearTimeout(welcomeTimer);
       cleanup();
       unsub();
     };
-  }, []);
-
-  useEffect(() => {
-    if (ready && voiceNarrator.isEnabled() && !voiceNarrator.getHasPlayedWelcome() && !voiceNarrator.isSpeaking()) {
-      voiceNarrator.speakStation('overview');
-    }
   }, [ready]);
 
   // Keyboard shortcuts (Esc to return to overview / close dossier, 1-8 for stations)
