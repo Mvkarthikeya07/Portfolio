@@ -31,6 +31,7 @@ import {
   SKILLS,
   STATIONS,
   StationId,
+  VOLUNTEERING,
 } from '../data/portfolioData';
 import { SimMode } from '../scene/textures';
 
@@ -593,6 +594,95 @@ export const DetailPanel: React.FC<DetailPanelProps> = ({
           </div>
         )}
 
+        {station === 'volunteering' && (
+          <div className="space-y-3">
+            <div className="rounded-2xl bg-gradient-to-br from-emerald-500/15 to-teal-500/10 border border-emerald-400/35 p-4 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-mono-tech text-emerald-300 uppercase tracking-wider">
+                  <HeartHandshake className="w-4 h-4" />
+                  NGO Voluntary Service
+                </div>
+                <span className="font-mono-tech text-[10px] text-emerald-200">{VOLUNTEERING.period}</span>
+              </div>
+              <h3 className="text-sm font-bold text-white">{VOLUNTEERING.org}</h3>
+              <div className="text-[11px] text-emerald-300">{VOLUNTEERING.role}</div>
+              <p className="text-xs text-slate-300 leading-relaxed">{VOLUNTEERING.summary}</p>
+            </div>
+
+            <div className="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400 px-1">
+              2 Production Systems Donated &amp; Deployed Live
+            </div>
+
+            {VOLUNTEERING.donatedProjects.map((proj) => (
+              <div
+                key={proj.id}
+                className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-2.5"
+              >
+                <div>
+                  <h4 className="text-sm font-bold text-white">{proj.name}</h4>
+                  <div className="text-xs text-emerald-300 mt-0.5">{proj.subtitle}</div>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {proj.domains.map((d) => (
+                    <span
+                      key={d}
+                      className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-400/25 text-[10px] font-mono-tech text-emerald-200"
+                    >
+                      {d}
+                    </span>
+                  ))}
+                </div>
+
+                <p className="text-xs leading-relaxed text-slate-300">{proj.summary}</p>
+
+                <div className="flex flex-wrap gap-1">
+                  {proj.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] text-slate-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <a
+                    href={proj.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-xs font-semibold text-emerald-200 transition-colors"
+                  >
+                    <span>Live App</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={proj.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-medium text-slate-100 transition-colors"
+                  >
+                    <span>GitHub Repo</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  {proj.extraLinkUrl && proj.extraLinkLabel && (
+                    <a
+                      href={proj.extraLinkUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-[11px] font-medium text-cyan-200 transition-colors"
+                    >
+                      <span>{proj.extraLinkLabel}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
         {station === 'athletics' && (
           <div className="space-y-3">
             {/* Sports Sub-Tabs */}
@@ -691,22 +781,6 @@ export const DetailPanel: React.FC<DetailPanelProps> = ({
                       <p className="text-[11px] text-slate-300 mt-0.5">{sch.detail}</p>
                     </div>
                   ))}
-                </div>
-
-                <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-mono-tech text-emerald-300 uppercase tracking-wider">
-                    <HeartHandshake className="w-4 h-4" />
-                    Community & NGO Volunteering
-                  </div>
-                  <div className="text-xs font-semibold text-white">
-                    {ATHLETICS_AND_SERVICE.volunteering.org} ·{' '}
-                    <span className="text-slate-400 font-normal">
-                      {ATHLETICS_AND_SERVICE.volunteering.period}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    {ATHLETICS_AND_SERVICE.volunteering.detail}
-                  </p>
                 </div>
               </>
             )}

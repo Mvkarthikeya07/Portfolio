@@ -9,6 +9,7 @@ import {
   PROFILE,
   PROJECTS,
   PUBLICATIONS,
+  VOLUNTEERING,
 } from '../data/portfolioData';
 
 interface DossierModalProps {
@@ -196,6 +197,48 @@ export const DossierModal: React.FC<DossierModalProps> = ({ open, onClose }) => 
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   )}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* NGO Volunteering & Donated Deployed Systems */}
+          <section>
+            <h3 className="font-mono-tech text-xs uppercase tracking-widest text-emerald-300 mb-3">
+              NGO Volunteering — {VOLUNTEERING.org} ({VOLUNTEERING.period})
+            </h3>
+            <p className="text-xs text-slate-300 mb-3 leading-relaxed">{VOLUNTEERING.summary}</p>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {VOLUNTEERING.donatedProjects.map((proj) => (
+                <div
+                  key={proj.id}
+                  className="rounded-2xl bg-slate-950/70 border border-slate-800 p-4 flex flex-col justify-between gap-2.5"
+                >
+                  <div>
+                    <h4 className="text-sm font-bold text-white">{proj.name}</h4>
+                    <div className="text-[11px] text-emerald-300 mt-0.5">{proj.subtitle}</div>
+                    <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">{proj.summary}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-medium text-emerald-200 hover:bg-emerald-500/30"
+                    >
+                      <span>Live App</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <a
+                      href={proj.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
+                    >
+                      <span>GitHub Repo</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
               ))}
             </div>

@@ -18,6 +18,7 @@ import {
   createPatentPlaqueTexture,
   createSideScreenTexture,
   createTTNetTexture,
+  createVolunteeringBoardTexture,
   createWalnutWoodTexture,
 } from './textures';
 
@@ -161,6 +162,7 @@ export class PortfolioScene {
     this.buildResearchLibrary();
     this.buildEdgeVisionRig();
     this.buildExperienceWall();
+    this.buildVolunteeringWall();
     this.buildAthleticsCorner();
     this.buildAmbientParticles();
 
@@ -1016,6 +1018,58 @@ export class PortfolioScene {
     });
 
     this.registerInteractive(group, 'experience');
+  }
+
+  private buildVolunteeringWall() {
+    const group = new THREE.Group();
+    group.position.set(-1.55, 2.08, -1.85);
+    this.scene.add(group);
+
+    // Floating glass-and-aluminum wall display panel mirroring Experience Wall
+    const frame = new THREE.Mesh(
+      this.track(new THREE.BoxGeometry(2.65, 1.38, 0.06)),
+      this.track(new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.85, roughness: 0.26 }))
+    );
+    frame.castShadow = true;
+    group.add(frame);
+
+    const boardTex = this.track(createVolunteeringBoardTexture());
+    const board = new THREE.Mesh(
+      this.track(new THREE.PlaneGeometry(2.55, 1.28)),
+      this.track(new THREE.MeshBasicMaterial({ map: boardTex }))
+    );
+    board.position.z = 0.032;
+    group.add(board);
+
+    // Floating shelf underneath with 2 glowing deployed web-app glass tablets
+    const shelf = new THREE.Mesh(
+      this.track(new THREE.BoxGeometry(2.3, 0.04, 0.28)),
+      this.track(new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.8, roughness: 0.25 }))
+    );
+    shelf.position.set(0, -0.82, 0.14);
+    shelf.castShadow = true;
+    group.add(shelf);
+
+    ['#34d399', '#38bdf8'].forEach((col, i) => {
+      const tablet = new THREE.Mesh(
+        this.track(new THREE.BoxGeometry(0.42, 0.26, 0.02)),
+        this.track(
+          new THREE.MeshPhysicalMaterial({
+            color: col,
+            transmission: 0.65,
+            ior: 1.5,
+            roughness: 0.1,
+            emissive: col,
+            emissiveIntensity: 0.32,
+          })
+        )
+      );
+      tablet.position.set(-0.52 + i * 1.04, -0.67, 0.16);
+      tablet.rotation.x = -0.18;
+      group.add(tablet);
+    });
+
+    this.registerInteractive(group, 'volunteering');
   }
 
   private buildAthleticsCorner() {

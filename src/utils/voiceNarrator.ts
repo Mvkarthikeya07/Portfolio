@@ -12,6 +12,8 @@ export const VOICE_SCRIPTS: Record<StationId, string> = {
     'Welcome to the Edge Vision and Systems Rig. Explore top repositories from my forty GitHub projects, including MHPF at 28 FPS without LiDAR, NEXUS-DMS, CityVerse, FINSAGE AI, J.A.R.V.I.S, and SmartAttend.',
   experience:
     'Here is my Career and Credentials Wall — covering five internships, six national and international hackathons including Tata InnoVent-27, and twenty-one verified certifications including NPTEL Java Elite at 98 percent.',
+  volunteering:
+    'This is my NGO Volunteering and Community Impact Wall for Sri Aravinda Educational Society, where I completed a six-month service engagement and donated two live deployed systems: NGOConnect and the Role-Based Student Information Management System.',
   athletics:
     'This is the Athletics and Honors corner. With over eight years of competitive Table Tennis across eighteen plus National Championships and five to six Zonal tournaments, I am a multiple-time State Champion, five-time consecutive CBSE Cluster champion, India rank 5, SGFI Champion, and a Sports Quota scholar at SRM IST.',
   contact:

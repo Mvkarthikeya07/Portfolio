@@ -587,6 +587,94 @@ export function createExperienceBoardTexture(): THREE.CanvasTexture {
   return tex;
 }
 
+export function createVolunteeringBoardTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#061116';
+  ctx.fillRect(0, 0, 1024, 512);
+  ctx.strokeStyle = 'rgba(16, 185, 129, 0.38)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(14, 14, 996, 484);
+
+  ctx.fillStyle = '#34d399';
+  ctx.font = 'bold 20px "JetBrains Mono", monospace';
+  ctx.fillText('NGO VOLUNTEERING · SRI ARAVINDA EDUCATIONAL SOCIETY', 40, 56);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '14px "Inter", sans-serif';
+  ctx.fillText('6-Month Community & Academic Coordination Engagement · 2 Donated & Deployed Full-Stack Systems', 40, 86);
+
+  // Card 1: NGOConnect
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  ctx.fillRect(40, 118, 456, 344);
+  ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(40, 118, 456, 344);
+
+  ctx.fillStyle = '#34d399';
+  ctx.font = 'bold 13px "JetBrains Mono", monospace';
+  ctx.fillText('DONATED SYSTEM #01 · LIVE ON VERCEL', 62, 152);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 24px "Space Grotesk", sans-serif';
+  ctx.fillText('NGOConnect', 62, 188);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '14px "Inter", sans-serif';
+  wrapText(
+    ctx,
+    'Integrated Digital Information System for Education, Welfare & Donation Management.',
+    62,
+    220,
+    412,
+    22
+  );
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '13px "JetBrains Mono", monospace';
+  ctx.fillText('• Beneficiary & Volunteer Registries', 62, 294);
+  ctx.fillText('• Donation Logs + SQL SUM() Metrics', 62, 322);
+  ctx.fillText('• Python · Flask · SQLite · Jinja2', 62, 350);
+  ctx.fillStyle = '#34d399';
+  ctx.fillText('sri-aravinda-educational-soc-ngo.vercel.app', 62, 426);
+
+  // Card 2: Student Info System
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  ctx.fillRect(528, 118, 456, 344);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(528, 118, 456, 344);
+
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 13px "JetBrains Mono", monospace';
+  ctx.fillText('DONATED SYSTEM #02 · LIVE ON VERCEL', 550, 152);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 21px "Space Grotesk", sans-serif';
+  ctx.fillText('Role-Based Student Info System', 550, 188);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '14px "Inter", sans-serif';
+  wrapText(
+    ctx,
+    'Enterprise-style DBMS web app with Teacher & Student RBAC, search & CSV export.',
+    550,
+    220,
+    412,
+    22
+  );
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '13px "JetBrains Mono", monospace';
+  ctx.fillText('• Teacher CRUD + Read-Only Student UI', 550, 294);
+  ctx.fillText('• Multi-Step Recovery & Pandas CSV', 550, 322);
+  ctx.fillText('• Python · Flask · SQLite · Bootstrap', 550, 350);
+  ctx.fillStyle = '#38bdf8';
+  ctx.fillText('sri-aravinda-student-management-system.vercel.app', 550, 426);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
 export function createFloorGridTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 512;

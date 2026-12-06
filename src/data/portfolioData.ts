@@ -5,6 +5,7 @@ export type StationId =
   | 'publications'
   | 'projects'
   | 'experience'
+  | 'volunteering'
   | 'athletics'
   | 'contact';
 
@@ -740,6 +741,56 @@ export interface SportsRecordItem {
   note?: string;
 }
 
+export interface DonatedProjectItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  summary: string;
+  stack: string[];
+  domains: string[];
+  repoUrl: string;
+  liveUrl: string;
+  extraLinkLabel?: string;
+  extraLinkUrl?: string;
+}
+
+export const VOLUNTEERING = {
+  org: 'Sri Aravinda Educational Society',
+  role: 'NGO Volunteer · Community Development & Education Support',
+  period: 'May 2025 – Jul 2025 (6-Month Engagement)',
+  summary:
+    'Completed a six-month NGO service engagement supporting academic coordination and school operations, contributing to community development initiatives and student support activities. Engineered, donated, and deployed two full-stack web systems to modernize school administration and NGO welfare operations.',
+  donatedProjects: [
+    {
+      id: 'ngo-connect',
+      name: 'NGOConnect',
+      subtitle: 'An Integrated Digital Information System for Education, Welfare & Donation Management',
+      summary:
+        'Full-stack Flask + SQLite (ngo.db) platform replacing paper/spreadsheet workflows with centralized Beneficiary, Volunteer, and Donation management, live SQL SUM() aggregate metrics dashboard, Jinja2 modular layouts, and CRUD operations.',
+      stack: ['Python', 'Flask', 'SQLite', 'Jinja2', 'HTML5', 'CSS3', 'JavaScript'],
+      domains: ['Beneficiary Registry', 'Volunteer Roster', 'Donation Tracking', 'Live SQL Metrics'],
+      repoUrl:
+        'https://github.com/Mvkarthikeya07/NGOConnect-An-Integrated-Digital-Information-System-for-Education-Welfare-and-Donation-Management',
+      liveUrl: 'https://sri-aravinda-educational-soc-ngo.vercel.app/',
+    },
+    {
+      id: 'ngo-student-ims',
+      name: 'Role-Based Student Information Management System',
+      subtitle: 'Enterprise-Style DBMS Web Application with Role-Based Access Control (RBAC)',
+      summary:
+        'Database-centric academic ERP module with Teacher (full CRUD, multi-field search, Pandas CSV export) and Student (read-only) dashboards, session authentication, and multi-step password recovery. Reflects enterprise DBMS workflows practiced at RINL (Vizag Steel Plant).',
+      stack: ['Python', 'Flask', 'SQLite', 'Pandas', 'Bootstrap', 'RBAC'],
+      domains: ['Teacher & Student RBAC', 'Multi-Step Recovery', 'CSV Data Export', 'Multi-Field Search'],
+      repoUrl:
+        'https://github.com/Mvkarthikeya07/Role-Based-Student-Information-Management-System-Using-Relational-Database-Design',
+      liveUrl: 'https://sri-aravinda-student-management-system.vercel.app/login',
+      extraLinkLabel: 'RINL DBMS Certificate',
+      extraLinkUrl:
+        'https://www.linkedin.com/posts/m-v-karthikeya-b26a2131b_internship-databasemanagement-dbms-activity-7354786606924357632-7TfI',
+    },
+  ] as DonatedProjectItem[],
+};
+
 export const ATHLETICS_AND_SERVICE = {
   bio: 'Dedicated and disciplined Table Tennis athlete with 8+ years of competitive experience across Cadet, Sub-Junior, Junior, Youth, SGFI, CBSE, and Senior (Men’s) categories. Represented Andhra Pradesh across 18+ National Championships and 5–6 Zonal tournaments, plus international representation in Japan.',
   careerHighlights: [
@@ -803,12 +854,6 @@ export const ATHLETICS_AND_SERVICE = {
       detail: 'Long-term secondary & higher secondary sports scholarship for sustained state & national achievements.',
     },
   ],
-  volunteering: {
-    org: 'Sri Aravinda Educational Society',
-    period: '2025 (6-month engagement)',
-    detail:
-      'NGO volunteer supporting academic coordination and school operations; delivered and donated two projects to directly support the school and its students.',
-  },
 };
 
 export interface StationConfig {
@@ -874,6 +919,15 @@ export const STATIONS: StationConfig[] = [
     cameraPos: [1.55, 2.75, 3.55],
     targetPos: [1.55, 2.1, -1.85],
     pinPos: [1.55, 3.02, -1.85],
+  },
+  {
+    id: 'volunteering',
+    label: 'NGO & Volunteering',
+    shortLabel: 'Volunteering',
+    subtitle: 'Sri Aravinda Educational Society · 2 Live Donated Apps',
+    cameraPos: [-1.55, 2.75, 3.55],
+    targetPos: [-1.55, 2.1, -1.85],
+    pinPos: [-1.55, 3.02, -1.85],
   },
   {
     id: 'athletics',
