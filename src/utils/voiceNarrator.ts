@@ -17,7 +17,7 @@ export const VOICE_SCRIPTS: Record<StationId, string> = {
   athletics:
     'This is the Athletics and Honors corner. With over eight years of competitive Table Tennis across eighteen plus National Championships and five to six Zonal tournaments, I am a multiple-time State Champion, five-time consecutive CBSE Cluster champion, India rank 5, SGFI Champion, and a Sports Quota scholar at SRM IST.',
   contact:
-    'Thank you for exploring my portfolio. You can reach me at km4805@srmist.edu.in, connect via GitHub and LinkedIn, or open the Complete Dossier.',
+    'Thank you for exploring my portfolio. You can reach me at mvkarthikeya2005@gmail.com, connect via GitHub and LinkedIn, or open the Complete Dossier.',
 };
 
 function scoreVoice(v: SpeechSynthesisVoice): number {

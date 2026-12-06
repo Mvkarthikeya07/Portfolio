@@ -97,7 +97,7 @@ export const PROFILE = {
   location: 'Guntur, Andhra Pradesh, India',
   fullAddress:
     'SF1, Goldenplaza, Addepalli Vari Street, Beside Navabharat Spun Pipes Company, Polakampadu, Tadepalli Mandal, Guntur District, Andhra Pradesh, India, 522501',
-  email: 'km4805@srmist.edu.in',
+  email: 'mvkarthikeya2005@gmail.com',
   phone: '+91 98664 38295',
   github: 'https://github.com/Mvkarthikeya07',
   linkedin: 'https://www.linkedin.com/in/m-v-karthikeya-b26a2131b/',
@@ -942,7 +942,7 @@ export const STATIONS: StationConfig[] = [
     id: 'contact',
     label: 'Connect & Dossier',
     shortLabel: 'Contact',
-    subtitle: 'km4805@srmist.edu.in · Guntur, India',
+    subtitle: 'mvkarthikeya2005@gmail.com · Guntur, India',
     cameraPos: [0, 3.1, 6.2],
     targetPos: [0, 1.45, 0],
   },
