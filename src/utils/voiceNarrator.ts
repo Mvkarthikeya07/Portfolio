@@ -158,6 +158,12 @@ class VoiceNarrator {
     if (!this.supported) return;
     if (!this.enabled && !force) return;
 
+    // Only play the welcome greeting once per visit unless explicitly replayed
+    if (station === 'overview' && this.hasPlayedWelcome && !force) {
+      this.stop();
+      return;
+    }
+
     const text = VOICE_SCRIPTS[station];
     if (!text) return;
 
