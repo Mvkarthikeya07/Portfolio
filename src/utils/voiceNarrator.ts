@@ -166,7 +166,7 @@ class VoiceNarrator {
 
   private pendingTimer: ReturnType<typeof setTimeout> | null = null;
 
-  public speakStation(station: StationId, force = false) {
+  public speakStation(station: StationId, force = false, immediate = false) {
     if (!this.supported) return;
     if (!this.enabled && !force) return;
     if (station === 'overview' && this.hasPlayedWelcome && !force) return;
@@ -179,10 +179,11 @@ class VoiceNarrator {
       this.pendingTimer = null;
     }
 
-    // If Chrome hasn't populated Google voices yet, wait briefly for voiceschanged so Google UK English Male is ready
+    // Never defer with setTimeout when invoked inside a user gesture (click/keydown),
+    // otherwise browser user-activation expires before speak() fires.
     const voices = this.getAvailableVoices();
     const hasGoogleUK = voices.some((v) => v.name.toLowerCase().includes('google uk english male'));
-    if (voices.length === 0 || (!hasGoogleUK && !this.userPickedVoice)) {
+    if (!immediate && !force && voices.length === 0 && !hasGoogleUK && !this.userPickedVoice) {
       let fired = false;
       const runOnce = () => {
         if (fired) return;
@@ -199,7 +200,7 @@ class VoiceNarrator {
         if (this.getAvailableVoices().length > 0) runOnce();
       };
       window.speechSynthesis.addEventListener?.('voiceschanged', onVoices);
-      this.pendingTimer = setTimeout(runOnce, 350);
+      this.pendingTimer = setTimeout(runOnce, 250);
       return;
     }
 
@@ -208,41 +209,50 @@ class VoiceNarrator {
 
   private executeSpeech(station: StationId, text: string) {
     try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      const voice = this.pickVoice();
-      if (voice) utterance.voice = voice;
+      const startSpeak = () => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        const voice = this.pickVoice();
+        if (voice) utterance.voice = voice;
 
-      // Calm, warm, conversational pacing
-      utterance.rate = 0.94;
-      utterance.pitch = 0.98;
-      utterance.volume = 0.95;
+        // Calm, warm, conversational pacing
+        utterance.rate = 0.94;
+        utterance.pitch = 0.98;
+        utterance.volume = 0.95;
 
-      utterance.onstart = () => {
-        if (station === 'overview') this.hasPlayedWelcome = true;
-        this.speaking = true;
-        this.currentCaption = text;
-        this.notify();
-      };
-      utterance.onend = () => {
-        this.speaking = false;
-        this.currentCaption = '';
-        this.notify();
-      };
-      utterance.onerror = () => {
-        this.speaking = false;
-        this.currentCaption = '';
-        this.notify();
+        utterance.onstart = () => {
+          if (station === 'overview') this.hasPlayedWelcome = true;
+          this.speaking = true;
+          this.currentCaption = text;
+          this.notify();
+        };
+        utterance.onend = () => {
+          this.speaking = false;
+          this.currentCaption = '';
+          this.notify();
+        };
+        utterance.onerror = () => {
+          this.speaking = false;
+          this.currentCaption = '';
+          this.notify();
+        };
+
+        window.speechSynthesis.speak(utterance);
+        if (station === 'overview') {
+          setTimeout(() => {
+            if (window.speechSynthesis.speaking) {
+              this.hasPlayedWelcome = true;
+              this.notify();
+            }
+          }, 120);
+        }
       };
 
-      window.speechSynthesis.speak(utterance);
-      if (station === 'overview') {
-        setTimeout(() => {
-          if (window.speechSynthesis.speaking) {
-            this.hasPlayedWelcome = true;
-            this.notify();
-          }
-        }, 120);
+      // Only cancel when actually speaking/pending; calling cancel() unnecessarily drops speak() in Chrome
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+        setTimeout(startSpeak, 20);
+      } else {
+        startSpeak();
       }
     } catch {
       this.speaking = false;

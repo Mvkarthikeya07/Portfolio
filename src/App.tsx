@@ -119,23 +119,43 @@ export function App() {
     return unsub;
   }, []);
 
-  // Auto-play welcome greeting immediately on page entry (with silent first-gesture fallback if browser defers audio)
+  // Auto-play welcome greeting immediately on page entry (with synchronous gesture fallback if browser blocks autoplay)
   useEffect(() => {
     voiceNarrator.speakStation('overview');
 
     const handleFirstGesture = () => {
-      if (voiceNarrator.isEnabled() && !voiceNarrator.getHasPlayedWelcome() && !voiceNarrator.isSpeaking()) {
-        voiceNarrator.speakStation(activeStationRef.current);
+      if (voiceNarrator.getHasPlayedWelcome()) {
+        cleanup();
+        return;
       }
-      window.removeEventListener('pointerdown', handleFirstGesture);
+      if (
+        voiceNarrator.isEnabled() &&
+        !voiceNarrator.isSpeaking() &&
+        activeStationRef.current === 'overview'
+      ) {
+        voiceNarrator.speakStation('overview', false, true);
+      }
+    };
+
+    const cleanup = () => {
+      window.removeEventListener('click', handleFirstGesture);
+      window.removeEventListener('pointerup', handleFirstGesture);
+      window.removeEventListener('touchend', handleFirstGesture);
       window.removeEventListener('keydown', handleFirstGesture);
     };
-    window.addEventListener('pointerdown', handleFirstGesture, { once: true });
-    window.addEventListener('keydown', handleFirstGesture, { once: true });
+
+    window.addEventListener('click', handleFirstGesture);
+    window.addEventListener('pointerup', handleFirstGesture);
+    window.addEventListener('touchend', handleFirstGesture);
+    window.addEventListener('keydown', handleFirstGesture);
+
+    const unsub = voiceNarrator.subscribe(() => {
+      if (voiceNarrator.getHasPlayedWelcome()) cleanup();
+    });
 
     return () => {
-      window.removeEventListener('pointerdown', handleFirstGesture);
-      window.removeEventListener('keydown', handleFirstGesture);
+      cleanup();
+      unsub();
     };
   }, []);
 
